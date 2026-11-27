@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kürdəmir Rayonu - Rəsmi Məlumat Portalı</title>
+    <style>
+        /* Ümumi Dizayn */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Ən Yuxarı Müəllif Zolağı */
+        .author-bar {
+            background-color: #1b4332;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #d4a373;
+        }
+
+        /* Başlıq və Menyu (Navbar) */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://wikimedia.org') center/cover;
+            background-color: #2d6a4f;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #e9ecef;
+        }
+
+        nav {
+            background-color: #2d6a4f;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #40916c;
+        }
+
+        /* Bölmələr üçün ümumi stil */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #1b4332;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* Məlumat Kartları */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 5px solid #2d6a4f;
+            border-radius: 6px;
+        }
+
+        .card h3 {
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        /* Şəkillər Qalereyası */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item p {
+            padding: 10px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        /* Sual-Cavab (Akkordeon) Bölməsi */
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: #e9f5db;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1b4332;
+            cursor: pointer;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #cfe1b9;
+        }
+
+        .faq-answer {
+            padding: 15px;
+            display: none;
+            background: #ffffff;
+            color: #444;
+            border-left: 3px solid #2d6a4f;
+            margin-top: 5px;
+        }
+
+        /* Viktorina (Test) Bölməsi */
+        .quiz-box {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+
+        .quiz-options button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-options button:hover {
+            background: #e2e8f0;
+        }
+
+        #quiz-result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        /* Alt Hissə (Footer) */
+        footer {
+            background-color: #1b4332;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ən Başda Müəllif Adı -->
+    <div class="author-bar">
+        Müəllif: Alcanov Turan
+    </div>
+
+    <!-- Başlıq Hissəsi -->
+    <header>
+        <h1>KÜRDƏMİR RAYONU</h1>
+        <p>Şirvan düzünün ürəyi, günəşli və bərəkətli diyar</p>
+    </header>
+
+    <!-- Bölmələr Menyusu -->
+    <nav>
+        <a href="#haqqinda">Ümumi Məlumat</a>
+        <a href="#tarix">Tarixi və Coğrafiyası</a>
+        <a href="#medeniyyet">Mədəniyyət və İqtisadiyyat</a>
+        <a href="#sekiller">Şəkillər</a>
+        <a href="#suallar">Sual-Cavab</a>
+        <a href="#viktorina">Özünü Yoxla (Test)</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. Ümumi Məlumat Bölməsi -->
+        <section id="haqqinda">
+            <h2>Kürdəmir Haqqında Ümumi Məlumat</h2>
+            <p><strong>Kürdəmir rayonu</strong> — Azərbaycan Respublikasında inzibati-ərazi vahididir. Mərkəzi Kürdəmir şəhəridir. Rayon 1930-cu ildə təşkil edilmişdir. Bakı şəhərindən 189 km məsafədə, Şirvan düzündə yerləşir.</p>
+            
+            <div class="grid-cards">
+                <div class="card">
+                    <h3>Ərazisi</h3>
+                    <p>1631.5 km² sahəni əhatə edir.</p>
+                </div>
+                <div class="card">
+                    <h3>Əhalisi</h3>
+                    <p>Təxminən 120,000 nəfərdən çoxdur.</p>
+                </div>
+                <div class="card">
+                    <h3>İqlimi</h3>
+                    <p>Yayı quraq və isti keçən mülayim-isti yarımsəhra və quru çöl iqlimi.</p>
+                </div>
+                <div class="card">
+                    <h3>Nəqliyyat Kodu</h3>
+                    <p>Avtomobil seriya nömrəsi: <strong>33</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Tarixi və Coğrafiyası -->
+        <section id="tarix">
+            <h2>Tarixi və Coğrafi Mövqeyi</h2>
+            <p><strong>Adının mənası:</strong> Ehtimallara görə "Kürdəmir" sözü "Kür dəymir" (yəni Kür çayının daşqınları buraya çatmır) ifadəsindən yaranmışdır. Digər bir versiyaya görə isə qədim türk tayfalarının adı ilə bağlıdır.</p>
+            <br>
+            <p><strong>Coğrafiyası:</strong> Rayon ərazisi Kür-Araz ovalığının Şirvan düzündə yerləşir. Cənub sərhədi boyu Kür çayı axır. Qonşu rayonları: Zərdab, Ucar, Göyçay, Ağsu, Şamaxı, Hacıqabul, Sabirabad və İmişli.</p>
+        </section>
+
+        <!-- 3. Mədəniyyət və İqtisadiyyat -->
+        <section id="medeniyyet">
+            <h2>Mədəniyyət və İqtisadiyyat</h2>
+            <p>Kürdəmir özünün məşhur <strong>"Şirvanşahı" üzüm sortu</strong>, şərabçılığı və nar bağları ilə tanınır. Rayon həmçinin qədim xalçaçılıq mərkəzlərindən biridir — dünyaca məşhur <em>"Şilyan"</em> və <em>"Sorsor"</em> xalçaları məhz burada toxunur.</p>
+            <br>
+            <p>Azərbaycanın görkəmli satirik şairi <strong>Mirzə Ələkbər Sabir</strong> gənclik illərində Kürdəmirdə yaşamış və burada ilk məktəblərdən biri olan "Ümid" məktəbini açmışdır.</p>
+        </section>
+
+        <!-- 4. Şəkillər Bölməsi -->
+        <section id="sekiller">
+            <h2>Kürdəmirdən Görüntülər</h2>
+            <p>Qeyd: Öz kompüterinizdəki şəkilləri əlavə etmək üçün kodda <code>src="..."</code> hissəsinə şəkil faylının adını yaza bilərsiniz.</p>
+            <br>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://wikimedia.org" alt="Kürdəmir Heydər Əliyev Mərkəzi" onerror="this.src='https://placeholder.com'">
+                    <p>Kürdəmir Şəhər Mərkəzi</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://wikimedia.org" alt="Kür çayı" onerror="this.src='https://placeholder.com'">
